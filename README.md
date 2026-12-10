@@ -1,4 +1,6 @@
 
+
+
 # 🎙️📊 Real-Time Audio Level Analyzer (VU-Meter) & Loopback — STM32F407 Discovery (`MB997D`) + `INMP441` + `CS43L22`
 
 **Author:** AVKROBOTICS  
@@ -63,6 +65,7 @@ This real-time embedded DSP project implements a **live audio level analyzer (VU
 
 ---
 
+
 ## 📊 System Architecture & Real-Time Data Flow
 
 ```mermaid
@@ -76,14 +79,16 @@ flowchart LR
     QUEUE[["displayQueueHandle<br/>(16 x DisplayMsg_t)"]]
     TASK_DISP["vDisplayTask (osPriorityBelowNormal)<br/>25 FPS Differential Bar Render"]
     TFT["ILI9341 / ST7735 TFT<br/>(PE2 SCK, PE4 MOSI, PD0/1/3)"]
+    NET["Stage 2 Reserved: vNetTask<br/>(AboveNormal, 4 KB Stack)<br/>LwIP UDP / LAN8720 Fiber"]
+    LEDS["Onboard GPIOD Status LEDs<br/>PD12 Green | PD13 Orange<br/>PD14 Red | PD15 Blue"]
 
     MIC --> DMA_RX -- "IRQ Prio 6" --> TASK_AUD
     TASK_AUD --> DMA_TX --> DAC --> HP
     TASK_AUD -- "Every 6 buffers" --> QUEUE --> TASK_DISP --> TFT
+    TASK_AUD -. "audioNetQueueHandle" .-> NET
+    TASK_AUD -. "Task & DMA Diagnostics" .-> LEDS
 ```
 
-
-![STM32F407 Audio VU-Meter Architecture](docs/architecture_diagram.svg)
 
 
 ## 📂 Project File Structure & Code Analysis
