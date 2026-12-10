@@ -5,7 +5,7 @@
 
 **Author:** AVKROBOTICS  
 **Location:** Kyiv, Ukraine (2026)  
-**Platform:** STMicroelectronics **STM32F407G-DISC1 (`MB997D` / `STM32F407VGT6`)** @ 168 MHz, **FreeRTOS (CMSIS-RTOS v2)**, **INMP441** I2S MEMS Microphone, **CS43L22** Audio DAC, **ILI9341 (320×240)** / **ST7735 (128×160)** SPI TFT Display
+**Platform:** STMicroelectronics **STM32F407G-DISC1 (`MB997D` / `STM32F407VGT6`)** @ 168 MHz, **FreeRTOS (CMSIS-RTOS v2)**, **INMP441** I2S MEMS Microphone, **CS43L22** Audio DAC,  **ST7735 (128×160)** SPI TFT Display
 
 ---
 
