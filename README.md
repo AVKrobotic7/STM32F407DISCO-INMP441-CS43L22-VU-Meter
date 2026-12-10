@@ -78,7 +78,7 @@ flowchart LR
     HP["Headphones Out"]
     QUEUE[["displayQueueHandle<br/>(16 x DisplayMsg_t)"]]
     TASK_DISP["vDisplayTask (osPriorityBelowNormal)<br/>25 FPS Differential Bar Render"]
-    TFT["ILI9341 / ST7735 TFT<br/>(PE2 SCK, PE4 MOSI, PD0/1/3)"]
+    TFT["ST7735 TFT<br/>(PE2 SCK, PE4 MOSI, PD0/1/3)"]
     NET["Stage 2 Reserved: vNetTask<br/>(AboveNormal, 4 KB Stack)<br/>LwIP UDP / LAN8720 Fiber"]
     LEDS["Onboard GPIOD Status LEDs<br/>PD12 Green | PD13 Orange<br/>PD14 Red | PD15 Blue"]
 
