@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://w3.org" viewBox="0 0 920 430" width="920" height="430" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <defs>
@@ -13,81 +12,63 @@
     </marker>
   </defs>
 
-  <!-- Background -->
   <rect width="920" height="430" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
 
-  <!-- Header -->
   <rect x="0" y="0" width="920" height="50" rx="12" fill="#161b22"/>
   <rect x="0" y="38" width="920" height="12" fill="#161b22"/>
   <line x1="0" y1="50" x2="920" y2="50" stroke="#30363d" stroke-width="1.5"/>
   <text x="24" y="32" fill="#58a6ff" font-size="17" font-weight="bold">STM32F407 Discovery (MB997D) — Real-Time Audio &amp; VU-Meter Architecture</text>
   <text x="896" y="32" fill="#8b949e" font-size="12.5" text-anchor="end">AVKROBOTICS | FreeRTOS 168 MHz</text>
 
-  <!-- Row 1: Audio Capture & Playback Pipeline -->
-  <!-- Box 1: INMP441 -->
   <rect x="24" y="75" width="165" height="84" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
   <text x="106" y="102" fill="#79c0ff" font-size="13.5" font-weight="bold" text-anchor="middle">INMP441 MEMS Mic</text>
   <text x="106" y="122" fill="#c9d1d9" font-size="11.5" text-anchor="middle">I2S2 Master RX (48 kHz)</text>
   <text x="106" y="140" fill="#8b949e" font-size="11" text-anchor="middle">PB10 SCK | PB12 WS | PC3 SD</text>
 
-  <!-- Arrow 1 -> 2 -->
   <line x1="189" y1="117" x2="225" y2="117" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Box 2: DMA1 Stream 3 -->
   <rect x="233" y="75" width="165" height="84" rx="8" fill="#161b22" stroke="#388bfd" stroke-width="1.5"/>
   <text x="315" y="102" fill="#79c0ff" font-size="13.5" font-weight="bold" text-anchor="middle">DMA1_Stream3</text>
   <text x="315" y="122" fill="#c9d1d9" font-size="11.5" text-anchor="middle">Circular RX (Ch 0, Prio 6)</text>
   <text x="315" y="140" fill="#8b949e" font-size="11" text-anchor="middle">PdmRxBuffer[512]</text>
 
-  <!-- Arrow 2 -> 3 -->
   <line x1="398" y1="117" x2="436" y2="117" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
   <text x="417" y="108" fill="#3fb950" font-size="10" text-anchor="middle">IRQ</text>
 
-  <!-- Box 3: vDiagAudioTask -->
   <rect x="444" y="68" width="225" height="98" rx="8" fill="#1f242c" stroke="#3fb950" stroke-width="2"/>
   <text x="556" y="93" fill="#3fb950" font-size="14" font-weight="bold" text-anchor="middle">vDiagAudioTask (High Prio)</text>
   <text x="556" y="113" fill="#e6edf3" font-size="11.5" text-anchor="middle">1. 7-Note Startup Melody</text>
   <text x="556" y="131" fill="#e6edf3" font-size="11.5" text-anchor="middle">2. 1st-Order Low-Pass DSP Filter</text>
   <text x="556" y="149" fill="#8b949e" font-size="11" text-anchor="middle">3. Peak VU Level (peak / 85)</text>
 
-  <!-- Arrow 3 -> 4 -->
   <line x1="669" y1="117" x2="707" y2="117" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Box 4: CS43L22 + Headphones -->
   <rect x="715" y="75" width="181" height="84" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
   <text x="805" y="102" fill="#79c0ff" font-size="13.5" font-weight="bold" text-anchor="middle">CS43L22 DAC + Out</text>
   <text x="805" y="122" fill="#c9d1d9" font-size="11.5" text-anchor="middle">I2S3 TX + DMA1_Stream5</text>
   <text x="805" y="140" fill="#8b949e" font-size="11" text-anchor="middle">I2C1 (0x94) | Headphones</text>
 
-  <!-- Vertical Arrow from vDiagAudioTask to Queue -->
   <line x1="556" y1="166" x2="556" y2="210" stroke="#d29922" stroke-width="2" marker-end="url(#arrowOrange)"/>
   <text x="625" y="193" fill="#d29922" font-size="11" text-anchor="middle">Every 6 buffers (~80 ms)</text>
 
-  <!-- Row 2: Queue, Display Task & TFT -->
-  <!-- Box 5: displayQueueHandle -->
   <rect x="444" y="218" width="225" height="68" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
   <text x="556" y="245" fill="#e3b341" font-size="13.5" font-weight="bold" text-anchor="middle">displayQueueHandle</text>
   <text x="556" y="265" fill="#8b949e" font-size="11.5" text-anchor="middle">FreeRTOS Queue (16 x DisplayMsg_t)</text>
 
-  <!-- Arrow Queue -> DisplayTask -->
   <line x1="444" y1="252" x2="406" y2="252" stroke="#d29922" stroke-width="2" marker-end="url(#arrowOrange)"/>
 
-  <!-- Box 6: vDisplayTask -->
   <rect x="200" y="210" width="198" height="84" rx="8" fill="#1f242c" stroke="#d29922" stroke-width="1.8"/>
   <text x="299" y="236" fill="#e3b341" font-size="13.5" font-weight="bold" text-anchor="middle">vDisplayTask</text>
   <text x="299" y="255" fill="#e6edf3" font-size="11.5" text-anchor="middle">BelowNormal Prio | 25 FPS</text>
   <text x="299" y="273" fill="#8b949e" font-size="11" text-anchor="middle">Differential VU Bar + Yield</text>
 
-  <!-- Arrow DisplayTask -> TFT -->
   <line x1="200" y1="252" x2="174" y2="252" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Box 7: TFT Display -->
   <rect x="24" y="210" width="142" height="84" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
   <text x="95" y="236" fill="#79c0ff" font-size="13" font-weight="bold" text-anchor="middle">ILI9341 / ST7735</text>
   <text x="95" y="255" fill="#c9d1d9" font-size="11" text-anchor="middle">PE2 SCK | PE4 MOSI</text>
   <text x="95" y="273" fill="#8b949e" font-size="10.5" text-anchor="middle">PD0 CS | PD1 RST | PD3 DC</text>
 
-  <!-- Row 3: Stage 2 Reserved Fiber Link & Diagnostics Bar -->
   <rect x="24" y="324" width="425" height="82" rx="8" fill="#161b22" stroke="#30363d" stroke-dasharray="5,4" stroke-width="1.5"/>
   <text x="40" y="349" fill="#a371f7" font-size="13" font-weight="bold">Stage 2 Reserved: vNetTask (AboveNormal Prio, 4 KB Stack)</text>
   <text x="40" y="370" fill="#c9d1d9" font-size="11.5">Receives 256-sample PCM frames via audioNetQueueHandle</text>
